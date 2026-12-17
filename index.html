@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JDM</title>
+    <link rel="stylesheet" href="styles/2.1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Montserrat:ital,wght@0,400;0,600;0,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body> <!-- Общая обертка для центрирования контента -->
+    <div class="container">
+        <!-- ============================================== ШАПКА САЙТА (HEADER) ============================================== -->
+        <header class="site-header"> <!-- Логотип --> <a class="logo" href="index.html">JDM House <span>峠</span></a>
+            <span class="header-slogan">Legends of Japan</span> <!-- Навигация сайта -->
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html">Главная</a></li>
+                    <li class="nav-item"><a href="history.html">История</a></li>
+                    <li class="nav-item"><a href="brands.html">Марки</a></li>
+                    <li class="nav-item"><a href="models.html">Модели</a></li>
+                    <li class="nav-item"><a href="news.html">Новости</a></li>
+                </ul>
+            </nav>
+        </header>
+        <!-- ============================================== ОСНОВНОЙ КОНТЕНТ (MAIN) ============================================== -->
+        <main class="main-container"> <!-- Hero: Заголовок + поиск -->
+            <section class="hero">
+                <h1 class="hero-heading">История японских легенд</h1>
+                <p class="hero-text">Здесь вы найдете все о легендарных японских автомобилях, узнаете, как они
+                    создавались и что с ними стало</p>
+                <form class="hero-form"> <input type="search" placeholder="Введите марку или модель"> <button
+                        class="hero-button">Найти</button> </form>
+            </section> <!-- Блок: Популярное (кнопки-таблетки) -->
+            <section class="popular">
+                <h2 class="title">Популярное</h2>
+                <ul class="popular-list">
+                    <li class="popular-list-item"><a href="models/supra-a80.html">Toyota Supra</a></li>
+                    <li class="popular-list-item"><a href="models/mark-ii.html">Toyota Mark II</a></li>
+                    <li class="popular-list-item"><a href="models/skyline-r34.html">Nissan Skyline</a></li>
+                    <li class="popular-list-item"><a href="models/rx-7.html">Nissan RX-7</a></li>
+                    <li class="popular-list-item"><a href="models/silvia-s15.html">Nissan Silvia S15</a></li>
+                </ul>
+            </section> <!-- Блок: Что есть на сайте (4 плитки) -->
+            <section class="interest">
+                <h2 class="title">Что вы здесь можете найти</h2>
+                <ul class="interest-tiles">
+                    <li class="interest-tile"> <a href="history.html">
+                            <h3>История</h3>
+                            <p>Как рождался японский автопром.</p>
+                        </a> </li>
+                    <li class="interest-tile"> <a href="brands.html">
+                            <h3>Марки</h3>
+                            <p>Toyota, Mazda, Nissan.</p>
+                        </a> </li>
+                    <li class="interest-tile"> <a href="models.html">
+                            <h3>Модели</h3>
+                            <p>Supra, Skyline, RX-7.</p>
+                        </a> </li>
+                    <li class="interest-tile"> <a href="news.html">
+                            </h3>
+                            <p>Свежие статьи и обновления.</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Блок: Легенды JDM (карточки с фото) -->
+            <section class="legend">
+                <h2 class="title">Легенды JDM</h2>
+                <ul class="legend-list">
+                    <li class="legend-card">
+                        <a href="models/supra-a80.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-supra.jpg" alt="Toyota Supra">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Toyota Supra (A80)</h3>
+                                <p>1993-2002</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/skyline-r34.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-skyline2.jpg" alt="Nissan Skyline">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Nissan Skyline (R34)</h3>
+                                <p>1998-2002</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/rx-7.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-rx-7.jpg" alt="Mazda RX-7">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Mazda RX-7 (FD)</h3>
+                                <p>1992-2002</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/silvia-s15.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-silvia.jpg" alt="Nissan Silvia S15">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Nissan Silvia (S15)</h3>
+                                <p>1999-2002</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/mark-ii.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-mark-2.jpg" alt="Toyota Mark II">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Toyota Mark II (JZX100)</h3>
+                                <p>1996-2000</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/chaser.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-chaser-100.jpg" alt="Toyota Chaser">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Toyota Chaser (JZX100)</h3>
+                                <p>1996-2001</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/nsx.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-honda-nsx.jpg" alt="Honda NSX">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Honda NSX</h3>
+                                <p>1990-2005</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/lancer-evolution.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-lancer-ix.jpg" alt="Mitsubishi Lancer Evolution">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Mitsubishi Lancer Evolution (IX)</h3>
+                                <p>1999-2007</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/honda-s2000.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-honda-s2000.jpg" alt="Honda S2000">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Honda S2000</h3>
+                                <p>1999-2009</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="legend-card">
+                        <a href="models/nissan-370z.html">
+                            <div class="legend-image-wrapper">
+                                <img src="images/legend-nissan-370z.jpg" alt="Nissan 370Z">
+                            </div>
+                            <div class="legend-info">
+                                <h3>Nissan 370Z</h3>
+                                <p>2008-2020</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Блок: Машина дня -->
+            <section class="day">
+                <h2 class="title">Машина дня</h2>
+                <article class="day-card">
+                    <div class="day-bg"></div>
+                    <div class="day-info">
+                        <h3>Nissan Silvia S15</h3>
+                        <p>Легендарная Nissan Silvia S15 - последняя из линейки S-платформы, 250 л.с., задний привод,
+                            это культовое заднеприводное двухдверное купе от японского автопроизводителя Nissan, ставшее
+                            последним поколением легендарной линейки Silvia. Благодаря заднему приводу, лёгкому кузову и
+                            потенциалу двигателя SR20DET, S15 получила огромную популярность в автоспорте, особенно в
+                            дрифте (Drift), и стала одной из самых востребованных машин под глубокий тюнинг.</p>
+                        <div class="day-specs">
+                            <span>250 л.с.</span>
+                            <span>2.0 Turbo</span>
+                            <span>Задний привод</span>
+                        </div>
+                        <a class="day-link" href="models/silvia-s15.html">Читать историю</a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Блок: Последние новости -->
+            <section class="news-section">
+                <h2 class="title">Свежие новости</h2>
+                <ul class="news-list">
+                    <li class="news-item">
+                        <h3>Продажи Toyota падают второй месяц подряд</h3>
+                        <p>Toyota заявила о снижении продаж и производства второй месяц подряд. Наиболее существенно
+                            рынок просел в Китае</p>
+                        <time datetime="2026-09-20">20 сентября 2026</time>
+                    </li>
+                    <li class="news-item">
+                        <h3>Toyota призвала конкурентов к сотрудничеству</h3>
+                        <p>Акио Тойода в своей речи призвал автопроизводителей меньше конкурировать и чаще объединять
+                            усилия</p>
+                        <time datetime="2026-09-23">23 сентября 2026</time>
+                    </li>
+                    <li class="news-item">
+                        <h3>Новый Mitsubishi Outlander появится в 2028 году. Он будет гибридом</h3>
+                        <p>Новое поколение Mitsubishi Outlander представят в 2028 году, за основу внешнего облика
+                            кроссовера взяли автомобиль Elevance</p>
+                        <time datetime="2026-09-24">24 сентября 2026</time>
+                    </li>
+                    <li class="news-item">
+                        <h3>Пять японских машин из 90-х за которые не надо платить утильсбор. Версии и цены</h3>
+                        <p>Мы выяснили сколько сейчас стоят японские автомобили из 90-х годов на рынке России</p>
+                        <time datetime="2026-09-26">26 сентября 2026</time>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Блок: Связаться с нами -->
+            <section class="contact">
+                <h2 class="title">Связаться с нами</h2>
+                <p class="contact-desc">Есть идеи, предложения по рекламе или хотите поделиться историей своего авто?
+                    Напишите нам!</p>
+                <a href="https://t.me/..." class="contact-btn" target="_blank">Написать в Telegram</a>
+            </section>
+        </main>
+
+        <!-- ==============================================
+             ПОДВАЛ (FOOTER)
+             ============================================== -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+
+                    <!-- 1 колонка: Бренд -->
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">JDM House <span>峠</span></a>
+                        <p class="footer-desc">Твой путеводитель в мир легендарного японского автопрома. История,
+                            культура, сообщество.</p>
+                    </div>
+
+                    <!-- 2 колонка: Навигация -->
+                    <div class="footer-col">
+                        <h3 class="footer-title">Содержание</h3>
+                        <ul class="footer-list">
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="history.html">История</a></li>
+                            <li><a href="brands.html">Марки</a></li>
+                            <li><a href="models.html">Модели</a></li>
+                            <li><a href="news.html">Новости</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 3 колонка: Информация -->
+                    <div class="footer-col">
+                        <h3 class="footer-title">Информация</h3>
+                        <ul class="footer-list">
+                            <li><a href="#">О проекте</a></li>
+                            <li><a href="#">Контакты</a></li>
+                            <li><a href="credits.html">Источники и лицензии</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 4 колонка: Соцсети -->
+                    <div class="footer-col">
+                        <h3 class="footer-title">Соцсети</h3>
+                        <ul class="footer-list">
+                            <li><a href="https://t.me/...">Telegram</a></li>
+                            <li><a href="https://vk.com/...">ВКонтакте</a></li>
+                            <li><a href="mailto:...">Email</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Нижняя полоса с копирайтом -->
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Touge House. Все права защищены.</p>
+                    <p>Сделано с любовью к JDM.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</body>
+
+</html>

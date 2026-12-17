@@ -1,0 +1,35 @@
+.credits-section {
+    padding: 40px 0;
+    max-width: 800px; /* Ограничим ширину текста для удобного чтения */
+}
+
+.credits-section p {
+    margin-bottom: 30px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.credits-section h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: var(--accent-color); /* Сделаем заголовок акцентным */
+}
+
+.credits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.credits-list li {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    line-height: 1.5;
+}
+
+.credits-list a {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
