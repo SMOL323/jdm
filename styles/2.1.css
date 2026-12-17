@@ -14,10 +14,29 @@ html {
 }
 
 :root {
+    /* Светлая тема (по умолчанию) */
     --bg-color: #f4f4f4;
     --text-color: #222222;
     --accent-color: #e63946;
+    --accent-warm: #f4a261;
     --card-bg: #ffffff;
+    --header-bg: #1a1a1a;
+    --footer-bg: #111111;
+    --hero-overlay: rgba(14, 13, 13, 0.4);
+    --hero-bg-image: url('../images/hero-sakura-desktop.jpg'); /* сюда положишь картинку сакуры */
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #eeeeee;
+    --accent-color: #ff4d5a;
+    --accent-warm: #ffb347;
+    --card-bg: #1e1e1e;
+    --header-bg: #0d0d0d;
+    --footer-bg: #0a0a0a;
+    --hero-overlay: rgba(0, 0, 0, 0.65);
+    --hero-bg-image: url('../images/hero-canyon.jpg'); /* сюда картинку ночного каньона */
 }
 
 body {
@@ -28,6 +47,7 @@ body {
     margin: 0;
     background-color: var(--bg-color);
     color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease; /* плавная смена темы */
 }
 
 ul {
@@ -53,8 +73,7 @@ section {
 
 .container {
     margin: 0 auto;
-    padding: 0 1.25rem;
-    /* 20px */
+    padding: 0 1.25rem; /* 20px по бокам */
 }
 
 /* =========================================
@@ -62,7 +81,7 @@ section {
    ========================================= */
 
 .site-header {
-    background-color: #1a1a1a;
+    background-color: var(--header-bg);
     padding: 1.25rem;
     /* 20px */
     border-bottom: 3px solid var(--accent-color);
@@ -121,23 +140,82 @@ section {
     color: var(--accent-color);
 }
 
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 1.1rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-warm);
+    border-color: var(--accent-warm);
+    color: #1a1a1a;
+    transform: rotate(20deg);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+}
+
 /* =========================================
    HERO (ПЕРВЫЙ ЭКРАН)
    ========================================= */
 
 .hero {
-    text-align: center;
-    padding: 6rem 0;
-    /* 96px 0 */
+    padding: 8rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     position: relative;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(244, 244, 244, 0) 100%);
+    overflow: hidden;
+    /* background-image убираем, оставляем только градиент */
+    background-image: linear-gradient(var(--hero-overlay), var(--hero-overlay));
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -20px; /* чуть больше блока, чтобы не было краёв при сдвиге */
+    background-image: var(--hero-bg-image);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    animation: heroBgMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroBgMove {
+    from {
+        background-position: center 40%;
+    }
+    to {
+        background-position: center 60%;
+    }
 }
 
 .hero-heading {
     font-size: 3.5rem;
     /* 56px */
     font-weight: 800;
-    color: var(--text-color);
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     margin-bottom: 1.5rem;
     /* 24px */
     letter-spacing: -1px;
@@ -147,11 +225,13 @@ section {
 .hero-text {
     font-size: 1.25rem;
     /* 20px */
-    color: #555;
+    color: #f0f0f0;
     max-width: 600px;
     margin: 0 auto 3rem auto;
     /* 0 auto 48px auto */
     line-height: 1.6;
+    max-width: 720px;
+    text-align: center;
 }
 
 .hero-form {
@@ -159,6 +239,7 @@ section {
     justify-content: center;
     gap: 1rem;
     /* 16px */
+    width: 100%;
     max-width: 600px;
     margin: 0 auto;
     position: relative;
@@ -576,7 +657,7 @@ section {
    ========================================= */
 
 .footer {
-    background-color: #111111;
+    background-color: var(--footer-bg);
     color: #cccccc;
     padding-top: 4rem;
     /* 64px */

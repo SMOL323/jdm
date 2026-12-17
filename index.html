@@ -10,13 +10,15 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Montserrat:ital,wght@0,400;0,600;0,700&display=swap"
         rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body> <!-- Общая обертка для центрирования контента -->
-    <div class="container">
-        <!-- ============================================== ШАПКА САЙТА (HEADER) ============================================== -->
-        <header class="site-header"> <!-- Логотип --> <a class="logo" href="index.html">JDM House <span>峠</span></a>
-            <span class="header-slogan">Legends of Japan</span> <!-- Навигация сайта -->
+    <!-- ============================================== ШАПКА САЙТА (HEADER) ============================================== -->
+    <header class="site-header"> <!-- Логотип --> <a class="logo" href="index.html">JDM House <span>峠</span></a>
+        <div class="header-right">
+            <span class="header-slogan">Legends of Japan</span>
+            <!-- Навигация сайта -->
             <nav class="nav-menu">
                 <ul class="nav-list">
                     <li class="nav-item"><a href="index.html">Главная</a></li>
@@ -26,16 +28,20 @@
                     <li class="nav-item"><a href="news.html">Новости</a></li>
                 </ul>
             </nav>
-        </header>
-        <!-- ============================================== ОСНОВНОЙ КОНТЕНТ (MAIN) ============================================== -->
-        <main class="main-container"> <!-- Hero: Заголовок + поиск -->
-            <section class="hero">
-                <h1 class="hero-heading">История японских легенд</h1>
-                <p class="hero-text">Здесь вы найдете все о легендарных японских автомобилях, узнаете, как они
-                    создавались и что с ними стало</p>
-                <form class="hero-form"> <input type="search" placeholder="Введите марку или модель"> <button
-                        class="hero-button">Найти</button> </form>
-            </section> <!-- Блок: Популярное (кнопки-таблетки) -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+        </div>
+    </header>
+    <!-- ============================================== ОСНОВНОЙ КОНТЕНТ (MAIN) ============================================== -->
+    <main class="main-container"> <!-- Hero: Заголовок + поиск -->
+        <section class="hero">
+            <h1 class="hero-heading">История японских легенд</h1>
+            <p class="hero-text">Здесь вы найдете все о легендарных японских автомобилях, узнаете, как они
+                создавались и что с ними стало</p>
+            <form class="hero-form"> <input type="search" placeholder="Введите марку или модель"> <button
+                    class="hero-button">Найти</button> </form>
+        </section>
+        <!-- Блок: Популярное (кнопки-таблетки) -->
+        <div class="container">
             <section class="popular">
                 <h2 class="title">Популярное</h2>
                 <ul class="popular-list">
@@ -68,7 +74,6 @@
                     </li>
                 </ul>
             </section>
-
             <!-- Блок: Легенды JDM (карточки с фото) -->
             <section class="legend">
                 <h2 class="title">Легенды JDM</h2>
@@ -245,65 +250,66 @@
                     Напишите нам!</p>
                 <a href="https://t.me/..." class="contact-btn" target="_blank">Написать в Telegram</a>
             </section>
-        </main>
+    </main>
 
-        <!-- ==============================================
+    <!-- ==============================================
              ПОДВАЛ (FOOTER)
              ============================================== -->
-        <footer class="footer">
-            <div class="container">
-                <div class="footer-grid">
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
 
-                    <!-- 1 колонка: Бренд -->
-                    <div class="footer-brand">
-                        <a href="index.html" class="footer-logo">JDM House <span>峠</span></a>
-                        <p class="footer-desc">Твой путеводитель в мир легендарного японского автопрома. История,
-                            культура, сообщество.</p>
-                    </div>
-
-                    <!-- 2 колонка: Навигация -->
-                    <div class="footer-col">
-                        <h3 class="footer-title">Содержание</h3>
-                        <ul class="footer-list">
-                            <li><a href="index.html">Главная</a></li>
-                            <li><a href="history.html">История</a></li>
-                            <li><a href="brands.html">Марки</a></li>
-                            <li><a href="models.html">Модели</a></li>
-                            <li><a href="news.html">Новости</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- 3 колонка: Информация -->
-                    <div class="footer-col">
-                        <h3 class="footer-title">Информация</h3>
-                        <ul class="footer-list">
-                            <li><a href="#">О проекте</a></li>
-                            <li><a href="#">Контакты</a></li>
-                            <li><a href="credits.html">Источники и лицензии</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- 4 колонка: Соцсети -->
-                    <div class="footer-col">
-                        <h3 class="footer-title">Соцсети</h3>
-                        <ul class="footer-list">
-                            <li><a href="https://t.me/...">Telegram</a></li>
-                            <li><a href="https://vk.com/...">ВКонтакте</a></li>
-                            <li><a href="mailto:...">Email</a></li>
-                        </ul>
-                    </div>
-
+                <!-- 1 колонка: Бренд -->
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">JDM House <span>峠</span></a>
+                    <p class="footer-desc">Твой путеводитель в мир легендарного японского автопрома. История,
+                        культура, сообщество.</p>
                 </div>
 
-                <!-- Нижняя полоса с копирайтом -->
-                <div class="footer-bottom">
-                    <p>&copy; 2026 Touge House. Все права защищены.</p>
-                    <p>Сделано с любовью к JDM.</p>
+                <!-- 2 колонка: Навигация -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Содержание</h3>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="history.html">История</a></li>
+                        <li><a href="brands.html">Марки</a></li>
+                        <li><a href="models.html">Модели</a></li>
+                        <li><a href="news.html">Новости</a></li>
+                    </ul>
                 </div>
+
+                <!-- 3 колонка: Информация -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Информация</h3>
+                    <ul class="footer-list">
+                        <li><a href="#">О проекте</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="credits.html">Источники и лицензии</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4 колонка: Соцсети -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Соцсети</h3>
+                    <ul class="footer-list">
+                        <li><a href="https://t.me/...">Telegram</a></li>
+                        <li><a href="https://vk.com/...">ВКонтакте</a></li>
+                        <li><a href="mailto:...">Email</a></li>
+                    </ul>
+                </div>
+
             </div>
-        </footer>
+
+            <!-- Нижняя полоса с копирайтом -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Touge House. Все права защищены.</p>
+                <p>Сделано с любовью к JDM.</p>
+            </div>
+        </div>
+    </footer>
 
     </div>
 </body>
+<script src="script.js"></script>
 
 </html>
