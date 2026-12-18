@@ -32,49 +32,75 @@
         </div>
     </header>
     <!-- ============================================== ОСНОВНОЙ КОНТЕНТ (MAIN) ============================================== -->
-    <main class="main-container"> <!-- Hero: Заголовок + поиск -->
-        <section class="hero">
-            <h1 class="hero-heading">История японских легенд</h1>
-            <p class="hero-text">Здесь вы найдете все о легендарных японских автомобилях, узнаете, как они
-                создавались и что с ними стало</p>
-            <form class="hero-form"> <input type="search" placeholder="Введите марку или модель"> <button
-                    class="hero-button">Найти</button> </form>
-        </section>
+    <!-- Hero: Заголовок + поиск -->
+    <section class="hero">
+        <h1 class="hero-heading">История японских легенд</h1>
+        <p class="hero-text">Здесь вы найдете все о легендарных японских автомобилях, узнаете, как они
+            создавались и что с ними стало</p>
+        <form class="hero-form"> <input type="search" placeholder="Введите марку или модель"> <button
+                class="hero-button">Найти</button> </form>
+    </section>
+    <main class="main-container">
         <!-- Блок: Популярное (кнопки-таблетки) -->
+        <section class="popular">
+            <p class="section-subtitle">Самые обсуждаемые модели JDM</p>
+            <h2 class="title">Популярное</h2>
+            <ul class="popular-list">
+                <li class="popular-list-item"><a href="models/supra-a80.html">Toyota Supra</a></li>
+                <li class="popular-list-item"><a href="models/mark-ii.html">Toyota Mark II</a></li>
+                <li class="popular-list-item"><a href="models/skyline-r34.html">Nissan Skyline</a></li>
+                <li class="popular-list-item"><a href="models/rx-7.html">Nissan RX-7</a></li>
+                <li class="popular-list-item"><a href="models/silvia-s15.html">Nissan Silvia S15</a></li>
+            </ul>
+        </section> <!-- Блок: Что есть на сайте (4 плитки) -->
+        <section class="interest">
+    <h2 class="title">Что вы здесь можете найти</h2>
+    <ul class="interest-tiles">
+
+        <li class="interest-tile">
+            <a href="history.html">
+                <img src="images/interest-history.jpg" alt="История японского автопрома">
+                <div class="interest-tile-content">
+                    <h3 class="interest-title">История</h3>
+                    <p class="interest-subtitle">Как рождался японский автопром.</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="interest-tile">
+            <a href="brands.html">
+                <img src="images/interest-brands.jpg" alt="Марки Toyota, Mazda, Nissan">
+                <div class="interest-tile-content">
+                    <h3 class="interest-title">Марки</h3>
+                    <p class="interest-subtitle">Toyota, Mazda, Nissan.</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="interest-tile">
+            <a href="models.html">
+                <img src="images/interest-models.jpg" alt="Модели Supra, Skyline, RX-7">
+                <div class="interest-tile-content">
+                    <h3 class="interest-title">Модели</h3>
+                    <p class="interest-subtitle">Supra, Skyline, RX-7.</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="interest-tile">
+            <a href="news.html">
+                <img src="images/interest-news.jpg" alt="Новости и статьи">
+                <div class="interest-tile-content">
+                    <h3 class="interest-title">Новости</h3>
+                    <p class="interest-subtitle">Свежие статьи и обновления.</p>
+                </div>
+            </a>
+        </li>
+
+    </ul>
+</section>
+        <!-- Блок: Легенды JDM (карточки с фото) -->
         <div class="container">
-            <section class="popular">
-                <h2 class="title">Популярное</h2>
-                <ul class="popular-list">
-                    <li class="popular-list-item"><a href="models/supra-a80.html">Toyota Supra</a></li>
-                    <li class="popular-list-item"><a href="models/mark-ii.html">Toyota Mark II</a></li>
-                    <li class="popular-list-item"><a href="models/skyline-r34.html">Nissan Skyline</a></li>
-                    <li class="popular-list-item"><a href="models/rx-7.html">Nissan RX-7</a></li>
-                    <li class="popular-list-item"><a href="models/silvia-s15.html">Nissan Silvia S15</a></li>
-                </ul>
-            </section> <!-- Блок: Что есть на сайте (4 плитки) -->
-            <section class="interest">
-                <h2 class="title">Что вы здесь можете найти</h2>
-                <ul class="interest-tiles">
-                    <li class="interest-tile"> <a href="history.html">
-                            <h3>История</h3>
-                            <p>Как рождался японский автопром.</p>
-                        </a> </li>
-                    <li class="interest-tile"> <a href="brands.html">
-                            <h3>Марки</h3>
-                            <p>Toyota, Mazda, Nissan.</p>
-                        </a> </li>
-                    <li class="interest-tile"> <a href="models.html">
-                            <h3>Модели</h3>
-                            <p>Supra, Skyline, RX-7.</p>
-                        </a> </li>
-                    <li class="interest-tile"> <a href="news.html">
-                            </h3>
-                            <p>Свежие статьи и обновления.</p>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-            <!-- Блок: Легенды JDM (карточки с фото) -->
             <section class="legend">
                 <h2 class="title">Легенды JDM</h2>
                 <ul class="legend-list">
@@ -198,10 +224,14 @@
                     <div class="day-bg"></div>
                     <div class="day-info">
                         <h3>Nissan Silvia S15</h3>
-                        <p>Легендарная Nissan Silvia S15 - последняя из линейки S-платформы, 250 л.с., задний привод,
-                            это культовое заднеприводное двухдверное купе от японского автопроизводителя Nissan, ставшее
-                            последним поколением легендарной линейки Silvia. Благодаря заднему приводу, лёгкому кузову и
-                            потенциалу двигателя SR20DET, S15 получила огромную популярность в автоспорте, особенно в
+                        <p>Легендарная Nissan Silvia S15 - последняя из линейки S-платформы, 250 л.с., задний
+                            привод,
+                            это культовое заднеприводное двухдверное купе от японского автопроизводителя Nissan,
+                            ставшее
+                            последним поколением легендарной линейки Silvia. Благодаря заднему приводу, лёгкому
+                            кузову и
+                            потенциалу двигателя SR20DET, S15 получила огромную популярность в автоспорте, особенно
+                            в
                             дрифте (Drift), и стала одной из самых востребованных машин под глубокий тюнинг.</p>
                         <div class="day-specs">
                             <span>250 л.с.</span>
@@ -225,7 +255,8 @@
                     </li>
                     <li class="news-item">
                         <h3>Toyota призвала конкурентов к сотрудничеству</h3>
-                        <p>Акио Тойода в своей речи призвал автопроизводителей меньше конкурировать и чаще объединять
+                        <p>Акио Тойода в своей речи призвал автопроизводителей меньше конкурировать и чаще
+                            объединять
                             усилия</p>
                         <time datetime="2026-09-23">23 сентября 2026</time>
                     </li>
@@ -246,7 +277,8 @@
             <!-- Блок: Связаться с нами -->
             <section class="contact">
                 <h2 class="title">Связаться с нами</h2>
-                <p class="contact-desc">Есть идеи, предложения по рекламе или хотите поделиться историей своего авто?
+                <p class="contact-desc">Есть идеи, предложения по рекламе или хотите поделиться историей своего
+                    авто?
                     Напишите нам!</p>
                 <a href="https://t.me/..." class="contact-btn" target="_blank">Написать в Telegram</a>
             </section>
@@ -284,7 +316,7 @@
                     <ul class="footer-list">
                         <li><a href="#">О проекте</a></li>
                         <li><a href="#">Контакты</a></li>
-                        <li><a href="credits.html">Источники и лицензии</a></li>
+                        <li><a href="credits/credits.html">Источники и лицензии</a></li>
                     </ul>
                 </div>
 

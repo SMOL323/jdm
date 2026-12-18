@@ -17,13 +17,16 @@ html {
     /* Светлая тема (по умолчанию) */
     --bg-color: #f4f4f4;
     --text-color: #222222;
-    --accent-color: #e63946;
+    --accent-color: #ff4d5a;
     --accent-warm: #f4a261;
     --card-bg: #ffffff;
     --header-bg: #1a1a1a;
     --footer-bg: #111111;
     --hero-overlay: rgba(14, 13, 13, 0.4);
-    --hero-bg-image: url('../images/hero-sakura-desktop.jpg'); /* сюда положишь картинку сакуры */
+    --hero-bg-image: url('../images/hero-sakura-desktop.jpg');
+    --decor-color: #e63946;
+    --decor-opacity: 0.5;
+    --page-bg-image: url('../images/page-bg-light.jpg');
 }
 
 /* Тёмная тема */
@@ -35,8 +38,14 @@ html {
     --card-bg: #1e1e1e;
     --header-bg: #0d0d0d;
     --footer-bg: #0a0a0a;
-    --hero-overlay: rgba(0, 0, 0, 0.65);
-    --hero-bg-image: url('../images/hero-canyon.jpg'); /* сюда картинку ночного каньона */
+    --hero-overlay: rgba(0, 0, 0, 0.5);
+    --hero-bg-image: url('../images/hero-canyon.jpg');
+    --decor-color: #e63946;
+    --decor-opacity: 0.18;
+    /* --page-bg:
+        linear-gradient(90deg, rgba(220, 220, 230, 0.07) 0%, transparent 12%, transparent 88%, rgba(220, 220, 230, 0.07) 100%),
+    /* linear-gradient(180deg, #121011 0%, #0f0d0e 100%); */
+    --page-bg-image: url('../images/page-bg-dark.jpg');
 }
 
 body {
@@ -47,7 +56,8 @@ body {
     margin: 0;
     background-color: var(--bg-color);
     color: var(--text-color);
-    transition: background-color 0.4s ease, color 0.4s ease; /* плавная смена темы */
+    transition: background-color 0.4s ease, color 0.4s ease;
+    /* плавная смена темы */
 }
 
 ul {
@@ -73,7 +83,8 @@ section {
 
 .container {
     margin: 0 auto;
-    padding: 0 1.25rem; /* 20px по бокам */
+    padding: 0 1.25rem;
+    /* 20px по бокам */
 }
 
 /* =========================================
@@ -168,7 +179,9 @@ section {
     gap: 1rem;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: 'Cormorant Garamond', serif;
 }
 
@@ -193,7 +206,8 @@ h1, h2, h3 {
 .hero::before {
     content: "";
     position: absolute;
-    inset: -20px; /* чуть больше блока, чтобы не было краёв при сдвиге */
+    inset: -20px;
+    /* чуть больше блока, чтобы не было краёв при сдвиге */
     background-image: var(--hero-bg-image);
     background-size: cover;
     background-position: center;
@@ -205,6 +219,7 @@ h1, h2, h3 {
     from {
         background-position: center 40%;
     }
+
     to {
         background-position: center 60%;
     }
@@ -289,37 +304,111 @@ h1, h2, h3 {
 /* =========================================
    БЛОК "ПОПУЛЯРНОЕ"
    ========================================= */
+.main-container {
+    background-image: var(--page-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+[data-theme="dark"] .main-container {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        var(--page-bg-image);
+}
+
+.popular {
+    padding: 1.2rem 0;
+    position: relative;
+}
+
+.popular::before,
+.popular::after {
+    content: "峠ドリフト";
+    position: absolute;
+    top: 80%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    pointer-events: none;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--decor-color);
+    opacity: var(--decor-opacity);
+    filter: blur(1px);
+    opacity: 0.2;
+    
+}
+
+[data-theme="dark"] .popular::before,
+[data-theme="dark"] .popular::after {
+    filter: blur(2px);
+    opacity: 0.4;
+}
+
+.popular::before {
+    left: 2rem;
+}
+
+.popular::after {
+    right: 2rem;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+.popular .title::after {
+    content: "";
+    display: block;
+    width: 160px;
+    height: 3px;
+    background: var(--accent-color);
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+}
+
+.title {
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
 
 .popular-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    /* 20px */
     justify-content: center;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .popular-list-item {
-    background-color: var(--card-bg);
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 0;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 0.9rem 1.5rem;
+    min-width: 140px;
+    text-align: center;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .popular-list-item a {
     display: block;
-    padding: 0.5rem 1rem;
-    /* 8px 16px */
-    font-size: 0.875rem;
-    /* 14px */
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--text-color);
-    font-weight: 500;
 }
 
 .popular-list-item:hover {
     border-color: var(--accent-color);
-    background-color: rgba(230, 57, 70, 0.05);
-    transform: translateY(-2px);
+    background: rgba(230, 57, 70, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.2);
 }
 
 /* =========================================
@@ -328,63 +417,73 @@ h1, h2, h3 {
 
 .interest-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-    /* 20px */
+    grid-template-columns: repeat(4, 1fr); /* ровно 4 в ряд */
+    gap: 1.5rem;
+    max-width: 1800px; /* ограничиваем ширину, чтобы были отступы по бокам */
+    margin: 0 auto; /* центрируем */
+    padding: 0 1rem; /* отступ от краёв */
 }
 
 .interest-tile {
-    background-color: var(--card-bg);
-    padding: 1.875rem 1.5625rem;
-    /* 30px 25px */
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    transition: all 0.4s ease;
     position: relative;
+    border-radius: 5px;
     overflow: hidden;
+    height: 600px;
+    padding: 0;
+    background: #1a1a1a;
 }
 
-.interest-tile-icon {
+.interest-title {
+    font-family: 'Cormorant Garamond', serif; /* или Montserrat, если хочешь строже */
+    font-size: 2rem; /* было 1.25rem — крупнее */
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.interest-subtitle {
+    font-size: 1rem; /* было 0.875rem — чуть крупнее */
+    font-weight: 400;
+    line-height: 1.4;
+    color: #e8e8e8;
+    margin: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.interest-tile a {
     display: block;
-    font-size: 2.25rem;
-    /* 36px */
-    margin-bottom: 0.9375rem;
-    /* 15px */
-    transition: transform 0.3s ease;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+    color: #fff;
 }
 
-.interest-tile h3 {
-    font-size: 1.25rem;
-    /* 20px */
-    margin-bottom: 0.625rem;
-    /* 10px */
-    color: var(--text-color);
-    transition: color 0.3s ease;
+.interest-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
 }
 
-.interest-tile p {
-    font-size: 0.875rem;
-    /* 14px */
-    color: #666;
-    line-height: 1.5;
-    transition: color 0.3s ease;
+.interest-tile:hover img {
+    transform: scale(1.05);
 }
 
-.interest-tile:hover h3,
-.interest-tile:hover p {
-    color: #ffffff;
+.interest-tile-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* текст сверху */
+    padding: 1.5rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    color: #fff;
 }
 
-.interest-tile:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(230, 57, 70, 0.2);
-    background: linear-gradient(135deg, #1a1a1a 0%, var(--accent-color) 100%);
-    border-color: transparent;
-}
-
-.interest-tile:hover .interest-tile-icon {
-    transform: scale(1.2);
-}
 
 /* =========================================
    БЛОК "ЛЕГЕНДЫ JDM"
@@ -459,10 +558,12 @@ h1, h2, h3 {
 .day-card {
     position: relative;
     min-height: 400px;
+    max-width: 1800px;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
     align-items: center;
+    margin: 0 auto;
 }
 
 .day-bg {
@@ -661,7 +762,7 @@ h1, h2, h3 {
     color: #cccccc;
     padding-top: 4rem;
     /* 64px */
-    margin-top: 4rem;
+    /* margin-top: 4rem; */
     /* 64px */
     border-top: 3px solid var(--accent-color);
     background-image:
@@ -732,8 +833,10 @@ h1, h2, h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 0; /* 24px 0 */
+    padding: 1.5rem 0;
+    /* 24px 0 */
     border-top: 1px solid #333333;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     color: #666666;
 }
